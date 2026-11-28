@@ -1,0 +1,44 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as Stories from "./menu.stories";
+
+<Meta of={Stories} />
+
+# Menu
+
+Lista de acciones que se abre desde un botón (Base UI `Menu`).
+
+## Cuándo usarlo
+
+- Agrupar acciones secundarias o cuando no entran como botones (ej. `PageHeader` en mobile).
+
+## Cuándo NO usarlo
+
+- Contenido interactivo libre (formularios, filtros): usá `Popover`.
+- Elegir un valor de una lista: usá `Select`.
+
+## Anatomía
+
+```tsx
+<Menu>
+  <MenuTrigger render={<Button variant="outline" />}>Acciones</MenuTrigger>
+  <MenuContent>
+    <MenuItem onClick={editar}>Editar</MenuItem>
+    <MenuLinkItem render={<AppLink href="/historial" />}>Ver historial</MenuLinkItem>
+    <MenuSeparator />
+    <MenuItem destructive>Eliminar</MenuItem>
+  </MenuContent>
+</Menu>
+```
+
+## Props clave
+
+`MenuContent`: `side`, `align` (default `end`), `sideOffset`. `MenuItem` / `MenuLinkItem`: `disabled`, `destructive`.
+
+## Ejemplos
+
+<Canvas of={Stories.Default} />
+
+## Accesibilidad
+
+- Trigger con `aria-haspopup` y `aria-expanded`; si es un botón ícono, dale `aria-label`.
+- Flechas para moverse, Enter/Espacio para activar, Escape cierra y devuelve el foco al trigger.
