@@ -5,7 +5,7 @@ import * as Stories from "./page-header.stories";
 
 # PageHeader
 
-Encabezado estándar de página: `[start] [título + subtítulo] [end]`, con el título a la izquierda.
+Encabezado estándar de página: `[start] [título + subtítulo centrado] [acciones]`. El título queda centrado aunque `start` y las acciones tengan anchos distintos.
 
 ## Cuándo usarlo
 
@@ -19,12 +19,29 @@ Encabezado estándar de página: `[start] [título + subtítulo] [end]`, con el 
 
 - `title`, `subtitle?` (texto o contenido, ej. una línea con un link).
 - `start?`: a la izquierda del título, alineado con el título (no con el subtítulo). Para botón volver, ícono o badge. Si no se pasa, no deja hueco.
-- `end?`: a la derecha. Uno o varios `Button` (en un fragment). En mobile baja debajo del título.
+- `actions?: readonly PageHeaderAction[]`: acciones como datos (`label`, `onClick` o `href`, `icon`, `disabled`, `loading`, `variant: "primary" | "outline"`, `destructive`). Los `href` usan el link inyectado por `LinkComponentProvider`.
+- `maxVisibleActions?` (default `2`): hasta cuántas acciones se muestran como botones en desktop.
+- `end?`: contenido custom que no es una lista de botones (badge de estado, selector). Si vienen `end` y `actions`, se muestran ambos (`end` primero).
 - `size?`: `md` (default, pantallas de gestión) o `lg` (portadas), con `eyebrow?` solo en `lg`.
 
+## `actions` vs `end`
+
+- Botones de acción → `actions`. La librería decide cómo mostrarlos según el espacio.
+- Cualquier otra cosa → `end`.
+
+## Responsive
+
+Se resuelve con CSS (breakpoint `md`), sin JS: no hay saltos de hidratación.
+
+- Desktop (≥ md): hasta `maxVisibleActions` acciones como `Button size="sm"`; si son más, un único botón "Acciones" con menú.
+- Mobile (< md): siempre un botón ícono (`aria-label="Acciones"`) con menú. La fila queda `[start] [título] [menú]`, y `end` baja a una fila propia de ancho completo. El título nunca se comprime: hace wrap por palabras.
 ### Deprecado
 
-`actions` es alias de `end` (si se pasan ambos, gana `end`) y `size="compact"`/`"large"` son alias de `md`/`lg`. Se quitan en una próxima major.
+`size="compact"`/`"large"` son alias de `md`/`lg`. Se quitan en una próxima major.
+
+### Breaking: tipo de `actions`
+
+`actions` dejó de ser un `ReactNode` (alias deprecado de `end`) y ahora es un array de `PageHeaderAction`. Migración: si pasabas JSX, movelo a `end`, o pasá la lista de acciones como datos.
 
 ## Ejemplos
 
@@ -36,9 +53,21 @@ Encabezado estándar de página: `[start] [título + subtítulo] [end]`, con el 
 
 <Canvas of={Stories.ConStart} />
 
-### Con acciones
+### Dos acciones
 
-<Canvas of={Stories.ConAcciones} />
+<Canvas of={Stories.DosAcciones} />
+
+### Dos acciones en mobile
+
+<Canvas of={Stories.DosAccionesMobile} />
+
+### Muchas acciones (menú)
+
+<Canvas of={Stories.MuchasAcciones} />
+
+### Con `end` custom
+
+<Canvas of={Stories.ConEndCustom} />
 
 ### Completo
 
@@ -55,6 +84,7 @@ Encabezado estándar de página: `[start] [título + subtítulo] [end]`, con el 
 ## Accesibilidad
 
 - Renderiza el único `h1` de la página.
+- El menú de acciones es navegable por teclado (flechas, Enter, Escape) y el trigger mobile tiene `aria-label`.
 
 ## Do / Don't
 
