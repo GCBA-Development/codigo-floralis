@@ -1,5 +1,11 @@
 # codigo-floralis
 
+## 0.12.0
+
+### Minor Changes
+
+- d327e7d: `PageHeader` con diseño editorial: título alineado a la izquierda y más grande (`md` 24px, `lg` 32px), subtítulo con más aire, acciones a la derecha y una línea fina que cierra el bloque. La API no cambia.
+
 ## 0.11.0
 
 ### Minor Changes
