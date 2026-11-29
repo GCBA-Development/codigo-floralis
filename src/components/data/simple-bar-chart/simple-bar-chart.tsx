@@ -1,7 +1,7 @@
 "use client"
 
 import { useId } from "react"
-import { Bar, BarChart, CartesianGrid, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
+import { Bar, BarChart, CartesianGrid, Cell, LabelList, ResponsiveContainer, Text, Tooltip, XAxis, YAxis } from "recharts"
 
 import type { BreakdownItem } from "@/components/data/breakdown-table"
 
@@ -10,33 +10,36 @@ type SimpleBarChartProps = {
   onBarClick?: (item: BreakdownItem) => void
 }
 
-const AXIS_LABEL_MAX_CHARS = 15
+/** Ancho de la columna de nombres. Barras horizontales: el nombre entra completo (hasta 3 líneas) aun en el celular. */
+const LABEL_WIDTH = 120
+const LABEL_MAX_LINES = 3
 
-function AxisTick(props: { x?: number; y?: number; payload?: { value: string } }) {
+function CategoryTick(props: { x?: number; y?: number; payload?: { value: string } }) {
   const { x = 0, y = 0, payload } = props
-  const raw = payload?.value ?? ""
-  const label =
-    raw.length > AXIS_LABEL_MAX_CHARS ? `${raw.slice(0, AXIS_LABEL_MAX_CHARS - 1)}…` : raw
-
   return (
-    <g transform={`translate(${x},${y})`}>
-      <text dy={16} textAnchor="end" transform="rotate(-20)" className="fill-muted-foreground text-s7 font-medium">
-        <title>{raw}</title>
-        {label}
-      </text>
-    </g>
+    <Text
+      x={x - 8}
+      y={y}
+      width={LABEL_WIDTH - 12}
+      maxLines={LABEL_MAX_LINES}
+      textAnchor="end"
+      verticalAnchor="middle"
+      className="fill-muted-foreground text-s7 font-medium"
+    >
+      {payload?.value ?? ""}
+    </Text>
   )
 }
 
-function ValueLabel(props: { x?: number; y?: number; width?: number; value?: number }) {
-  const { x = 0, y = 0, width = 0, value } = props
+function ValueLabel(props: { x?: number; y?: number; width?: number; height?: number; value?: number }) {
+  const { x = 0, y = 0, width = 0, height = 0, value } = props
   if (value == null) return null
 
   return (
     <text
-      x={x + width / 2}
-      y={y - 8}
-      textAnchor="middle"
+      x={x + width + 8}
+      y={y + height / 2}
+      dominantBaseline="central"
       className="fill-primary text-s7 font-bold tabular-nums"
     >
       {value.toLocaleString("es-AR")}
@@ -70,30 +73,32 @@ export function SimpleBarChart({ data, onBarClick }: SimpleBarChartProps) {
   return (
     <div className={`h-56 w-full ${onBarClick ? "cursor-pointer" : ""}`}>
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} barCategoryGap="30%" margin={{ top: 24, right: 8, bottom: 8, left: 8 }}>
+        {/* layout="vertical" = barras horizontales: los nombres van en el eje Y y se leen completos. */}
+        <BarChart data={data} layout="vertical" barCategoryGap="25%" margin={{ top: 4, right: 56, bottom: 4, left: 0 }}>
           <defs>
-            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" style={{ stopColor: "var(--color-ring)" }} />
-              <stop offset="100%" style={{ stopColor: "var(--color-secondary)" }} />
+            <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" style={{ stopColor: "var(--color-secondary)" }} />
+              <stop offset="100%" style={{ stopColor: "var(--color-ring)" }} />
             </linearGradient>
           </defs>
-          <CartesianGrid vertical={false} stroke="var(--color-border)" strokeOpacity={0.7} strokeDasharray="2 6" />
-          <XAxis
+          <CartesianGrid horizontal={false} stroke="var(--color-border)" strokeOpacity={0.7} strokeDasharray="2 6" />
+          <XAxis type="number" hide domain={[0, "dataMax"]} />
+          <YAxis
+            type="category"
             dataKey="label"
-            tick={<AxisTick />}
+            width={LABEL_WIDTH}
+            tick={<CategoryTick />}
             axisLine={false}
             tickLine={false}
             interval={0}
-            height={56}
           />
-          <YAxis hide domain={[0, (dataMax: number) => dataMax * 1.15]} />
           <Tooltip cursor={{ fill: "var(--color-card)", opacity: 0.9, radius: 10 }} content={<ChartTooltip />} />
           <Bar
             dataKey="value"
-            radius={[10, 10, 4, 4]}
-            maxBarSize={28}
-            // `background` dibuja, por cada columna, un rectángulo invisible de
-            // punta a punta (todo el alto del gráfico, no sólo el value-bar) que
+            radius={[4, 10, 10, 4]}
+            maxBarSize={22}
+            // `background` dibuja, por cada fila, un rectángulo invisible de
+            // punta a punta (todo el ancho del gráfico, no sólo el value-bar) que
             // recibe el mismo `onClick` — es el mecanismo nativo de recharts para
             // esto. Usar el `onClick` a nivel de `<BarChart>` (con `activeLabel`)
             // tiene un bug propio de recharts: el estado interno que resuelve qué
