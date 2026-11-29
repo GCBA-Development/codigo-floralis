@@ -10,9 +10,10 @@ export const Default: Story = {
   render: (args) => <div className="w-[480px]"><SimpleBarChart {...args} /></div>,
 }
 
-/** Nombres largos y ancho de celular: tienen que leerse completos, sin cortarse por los costados. */
+/** Nombres largos y ancho de celular: con `orientation="horizontal"` se leen completos, sin cortarse por los costados. */
 export const NombresLargosCelular: Story = {
   args: {
+    orientation: "horizontal",
     data: [
       { label: "Mantenimiento", value: 24743 },
       { label: "Veredas m2", value: 19573 },
