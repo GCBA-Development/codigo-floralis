@@ -8,5 +8,5 @@ type Story = StoryObj<typeof StatCard>
 export const Featured: Story = { args: { label: "Inversión", value: "$1.250 M", subtitle: "Acumulado anual", featured: true } }
 export const Default: Story = { args: { label: "Avance", value: "72%", subtitle: "Sobre lo planificado" } }
 /** Cargando: el rótulo se ve; el valor y un subtítulo que depende del dato (vacío) se enmascaran. */
-export const Loading: Story = { args: { label: "Avance", value: "0", subtitle: "", loading: true } }
+export const Loading: Story = { args: { label: "Avance", value: "0", subtitle: "", loading: true, subtitlePlaceholder: "72% de lo planificado" } }
 export const LoadingStaticSubtitle: Story = { args: { label: "Avance", value: "0", subtitle: "Sobre lo planificado", loading: true } }

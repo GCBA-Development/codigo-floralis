@@ -2,14 +2,24 @@ import { Text } from "@/components/ui/text"
 import { cn } from "@/lib/utils"
 export type SummaryStat = { label: string; value: string; subtitle: string }
 
-/** Reserva el ancho de un subtítulo que todavía no se conoce (enmascarado). */
-const LOADING_SUBTITLE = "Cargando datos"
+const DEFAULT_LABEL_PLACEHOLDER = "Cargando"
+const DEFAULT_SUBTITLE_PLACEHOLDER = "Cargando datos"
+
+type StatCardProps = SummaryStat & {
+  loading?: boolean
+  featured?: boolean
+  /** Reserva el ancho del rótulo mientras se desconoce (`label` vacío con `loading`); se ve enmascarado. */
+  labelPlaceholder?: string
+  /** Reserva el ancho del subtítulo mientras se desconoce (`subtitle` vacío con `loading`); se ve enmascarado. */
+  subtitlePlaceholder?: string
+}
 
 /*
   Misma idea que `KpiCard`: el estado de carga enmascara el valor en su lugar
   en vez de reemplazarlo por un bloque, así el alto no cambia al llegar los datos.
-  Los textos se ven siempre: `label` nunca se enmascara y `subtitle` sólo cuando
-  viene vacío (un subtítulo que depende del dato y todavía no se conoce).
+  Los textos se ven siempre: `label` y `subtitle` sólo se enmascaran cuando vienen
+  vacíos (dependen del dato y todavía no se conocen); el ancho lo reservan
+  `labelPlaceholder` / `subtitlePlaceholder`, que manda quien usa la card.
 
   Ya no es una card: es una columna abierta dentro de una banda de indicadores.
   `featured` escala el número para crear jerarquía (un protagonista + secundarios).
@@ -20,11 +30,15 @@ export function StatCard({
   subtitle,
   loading = false,
   featured = false,
-}: SummaryStat & { loading?: boolean; featured?: boolean }) {
+  labelPlaceholder = DEFAULT_LABEL_PLACEHOLDER,
+  subtitlePlaceholder = DEFAULT_SUBTITLE_PLACEHOLDER,
+}: StatCardProps) {
+  const labelLoading = loading && !label
+  const subtitleLoading = loading && !subtitle
   return (
     <div className="@container flex min-w-0 flex-col gap-1.5">
-      <Text as="span" variant="muted" className="font-semibold uppercase tracking-[0.12em] text-s7">
-        {label}
+      <Text as="span" variant="muted" className="font-semibold uppercase tracking-[0.12em] text-s7" loading={labelLoading}>
+        {labelLoading ? labelPlaceholder : label}
       </Text>
       <Text
         as="span"
@@ -37,8 +51,8 @@ export function StatCard({
       >
         {value}
       </Text>
-      <Text as="span" variant="muted" className="text-s6" loading={loading && !subtitle}>
-        {loading && !subtitle ? LOADING_SUBTITLE : subtitle}
+      <Text as="span" variant="muted" className="text-s6" loading={subtitleLoading}>
+        {subtitleLoading ? subtitlePlaceholder : subtitle}
       </Text>
     </div>
   )

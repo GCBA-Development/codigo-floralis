@@ -9,4 +9,4 @@ export const Primary: Story = { args: { label: "Total de intervenciones", value:
 export const Secondary: Story = { args: { label: "Pendientes", value: 320 } }
 export const Loading: Story = { args: { label: "Pendientes", value: 0, loading: true } }
 /** Rótulo que sale del dato (todavía desconocido): se enmascara junto con el valor. */
-export const LoadingUnknownLabel: Story = { args: { label: "", value: 0, loading: true } }
+export const LoadingUnknownLabel: Story = { args: { label: "", value: 0, loading: true, labelPlaceholder: "Prestación con más casos" } }

@@ -4,7 +4,7 @@
 
 ### Minor Changes
 
-- `KpiCard` y `StatCard`: en `loading` se enmascara sólo el valor. Los textos se ven siempre: `label` (salvo vacío, para rótulos que salen del dato) y el `subtitle` de `StatCard` (salvo vacío).
+- `KpiCard` y `StatCard`: en `loading` se enmascara sólo el valor. Los textos se ven siempre; un `label` o `subtitle` vacío (sale del dato) se enmascara reservando el ancho de `labelPlaceholder` / `subtitlePlaceholder`, configurables por quien usa la card.
 
 ## 0.13.0
 

@@ -6,6 +6,11 @@ type KpiCardProps = Kpi & {
   loading?: boolean
   /** `primary` es la cifra principal del módulo (fondo de marca); `secondary` las demás. */
   variant?: "primary" | "secondary"
+  /**
+   * Texto que reserva el ancho del rótulo mientras se desconoce (`label` vacío con `loading`); se ve enmascarado.
+   * Conviene uno de largo parecido al real (p. ej. "Prestación con más casos").
+   */
+  labelPlaceholder?: string
 }
 
 /*
@@ -15,14 +20,13 @@ type KpiCardProps = Kpi & {
   ("Total de intervenciones"), y eso es justo lo que un skeleton de alto fijo
   no puede replicar.
 */
-/** Reserva el ancho de un rótulo que todavía no se conoce (enmascarado). */
-const LOADING_LABEL = "Cargando"
+const DEFAULT_LABEL_PLACEHOLDER = "Cargando"
 
 /*
   El rótulo se ve siempre, también cargando: sólo se enmascara si viene vacío (un rótulo que sale del dato,
   como "la prestación con más ejecución", y todavía no se conoce).
 */
-export function KpiCard({ label, value, suffix, loading = false, variant = "secondary" }: KpiCardProps) {
+export function KpiCard({ label, value, suffix, loading = false, variant = "secondary", labelPlaceholder = DEFAULT_LABEL_PLACEHOLDER }: KpiCardProps) {
   const isHighlight = variant === "primary"
   const labelLoading = loading && !label
 
@@ -42,7 +46,7 @@ export function KpiCard({ label, value, suffix, loading = false, variant = "seco
         className={cn("line-clamp-2 text-s7 font-semibold uppercase tracking-[0.1em]", isHighlight && (labelLoading ? "bg-primary-foreground/20" : "text-primary-foreground/80"))}
         loading={labelLoading}
       >
-        {labelLoading ? LOADING_LABEL : label}
+        {labelLoading ? labelPlaceholder : label}
       </Text>
       <Text
         as="span"
