@@ -9,14 +9,22 @@ type KpiCardProps = Kpi & {
 }
 
 /*
-  No hay dos geometrías: hay una sola. Con `loading`, cada `Text` se enmascara
+  No hay dos geometrías: hay una sola. Con `loading`, el valor se enmascara
   en su lugar conservando su texto, así que el alto de la card no puede cambiar
   al llegar los datos. `label` suele envolver a dos líneas dentro de `min-w-40`
   ("Total de intervenciones"), y eso es justo lo que un skeleton de alto fijo
   no puede replicar.
 */
+/** Reserva el ancho de un rótulo que todavía no se conoce (enmascarado). */
+const LOADING_LABEL = "Cargando"
+
+/*
+  El rótulo se ve siempre, también cargando: sólo se enmascara si viene vacío (un rótulo que sale del dato,
+  como "la prestación con más ejecución", y todavía no se conoce).
+*/
 export function KpiCard({ label, value, suffix, loading = false, variant = "secondary" }: KpiCardProps) {
   const isHighlight = variant === "primary"
+  const labelLoading = loading && !label
 
   return (
     <div
@@ -30,11 +38,11 @@ export function KpiCard({ label, value, suffix, loading = false, variant = "seco
       <Text
         as="span"
         variant="muted"
-        title={label}
-        className={cn("line-clamp-2 text-s7 font-semibold uppercase tracking-[0.1em]", isHighlight && (loading ? "bg-primary-foreground/20" : "text-primary-foreground/80"))}
-        loading={loading}
+        title={label || undefined}
+        className={cn("line-clamp-2 text-s7 font-semibold uppercase tracking-[0.1em]", isHighlight && (labelLoading ? "bg-primary-foreground/20" : "text-primary-foreground/80"))}
+        loading={labelLoading}
       >
-        {label}
+        {labelLoading ? LOADING_LABEL : label}
       </Text>
       <Text
         as="span"

@@ -1,5 +1,11 @@
 # codigo-floralis
 
+## 0.14.0
+
+### Minor Changes
+
+- `KpiCard` y `StatCard`: en `loading` se enmascara sólo el valor. Los textos se ven siempre: `label` (salvo vacío, para rótulos que salen del dato) y el `subtitle` de `StatCard` (salvo vacío).
+
 ## 0.13.0
 
 ### Minor Changes
