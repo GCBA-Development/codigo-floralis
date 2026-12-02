@@ -1,5 +1,11 @@
 # codigo-floralis
 
+## 0.16.0
+
+### Minor Changes
+
+- Variantes de tablero (DGARBOL): `PageHeader tone="navy"`, `FilterBar variant="bar"` con `aside` y `FilterBarField`, `KpiCard tone`/`context` y `value` string, nuevo `KpiStrip`, `Card variant="flat"` con `CardHeader tone="navy"`, `Chip swatch`/`selected`, y tokens `--banner`/`--selected`.
+
 ## 0.15.0
 
 ### Minor Changes
