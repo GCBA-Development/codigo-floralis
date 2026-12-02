@@ -1,12 +1,21 @@
 name: Publish
 
-# `npm run release` (changeset tag) crea el tag vX.Y.Z; al pushearlo se publica en GitHub Packages.
+# `npm run release` (changeset tag) crea el tag vX.Y.Z; al pushearlo se publica en GitHub Packages y en npmjs.com.
+# npmjs.com es el registro público: cualquiera instala `@gcba-development/codigo-floralis` sin token.
+# GitHub Packages se mantiene para quienes ya lo consumen desde ahí.
+# `workflow_dispatch` publica en npmjs.com una versión ya tageada (p. ej. una que sólo salió en GitHub Packages).
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag a publicar en npmjs.com (p. ej. v0.15.0)"
+        required: true
 
 jobs:
-  publish:
+  github-packages:
+    if: github.event_name == 'push'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -35,3 +44,38 @@ jobs:
           npm publish || { echo "::error::npm publish fallo; si la version ya esta publicada, subi la version (las versiones son inmutables)"; exit 1; }
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  npmjs:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write # procedencia (provenance) firmada por GitHub Actions
+    env:
+      TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - name: Verificar que el tag coincide con package.json
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          if [ "${TAG}" != "v${version}" ]; then
+            echo "::error::El tag ${TAG} no coincide con package.json (v${version})"
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run build:lib
+      # publishConfig apunta a GitHub Packages; en este job se publica en el registro público.
+      - run: npm pkg delete publishConfig
+      - name: Publicar en npmjs.com (falla si la version ya existe)
+        run: |
+          set -euo pipefail
+          npm publish --access public --provenance || { echo "::error::npm publish fallo; revisá NPM_TOKEN o si la version ya esta publicada"; exit 1; }
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
