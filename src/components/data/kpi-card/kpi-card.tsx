@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { Text } from "@/components/ui/text"
 import { cn } from "@/lib/utils"
-export type Kpi = { label: string; value: number; suffix?: string }
+export type Kpi = { label: string; /** Un string se muestra tal cual (ya formateado: "—", "+0,6%"). */ value: number | string; suffix?: string }
 
 export type KpiCardSlot = "root" | "icon" | "label" | "value" | "suffix" | "context" | "underline"
 
@@ -113,7 +113,7 @@ export function KpiCard({
         )}
         loading={loading}
       >
-        {value.toLocaleString("es-AR")}
+        {typeof value === "number" ? value.toLocaleString("es-AR") : value}
         {suffix ? (
           <span data-slot="kpi-card-suffix" className={classNames?.suffix}>
             {suffix}

@@ -120,3 +120,9 @@ describe("Chip swatch y selected", () => {
     expect(render(<Chip label="A" selected={false} onRemove={() => {}} />)).toContain('aria-pressed="false"')
   })
 })
+
+describe("KpiCard con value string", () => {
+  it("muestra el texto ya formateado tal cual", () => {
+    expect(renderToStaticMarkup(<KpiCard label="Vs plan" value="+0,6%" tone="positive" />)).toContain("+0,6%")
+  })
+})
