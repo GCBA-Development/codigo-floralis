@@ -45,6 +45,10 @@ const ALLOWED_SAME_IN_BOTH = [
   "--highlight",
   "--highlight-foreground",
   "--highlight-hover",
+  "--banner",
+  "--banner-foreground",
+  "--banner-accent",
+  "--selected-foreground",
 ]
 
 // Colores del tema claro (originales de front-arbolado + manual de marca 2026): no deben cambiar sin decisión explícita.

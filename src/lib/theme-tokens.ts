@@ -58,6 +58,8 @@ export const SEMANTIC_COLOR_PAIRS = [
   ["highlight-foreground", "highlight"],
   ["sidebar-foreground", "sidebar"],
   ["sidebar-accent-foreground", "sidebar-accent"],
+  ["banner-foreground", "banner"],
+  ["selected-foreground", "selected"],
   ["number-highlight", "card"],
   ["destructive", "background"],
   ["destructive", "card"],

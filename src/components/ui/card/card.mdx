@@ -29,6 +29,10 @@ Superficie elevada para agrupar contenido relacionado. Se compone con `Card`, `C
 
 ## Props clave
 
+`Card variant?: "default" | "flat"`: `flat` es la card de tablero (sin sombra, borde de 1px, radio de 4px, sin padding propio; `CardContent` pone el suyo).
+
+`CardHeader` (`title`, `description?`, `actions?`, `tone?: "default" | "navy"`): franja superior con título de 14px en negrita, bajada al lado (blanco al 60 % en `navy`) y acciones a la derecha. Va dentro de `Card variant="flat"`.
+
 `Card` y `CardContent` aceptan las props de un `div`; `CardTitle` las de un `h3` (usa `Text variant="header"`). Se personalizan con `className`.
 
 ## Ejemplos
@@ -36,6 +40,10 @@ Superficie elevada para agrupar contenido relacionado. Se compone con `Card`, `C
 ### Default
 
 <Canvas of={Stories.Default} />
+
+### Header navy
+
+<Canvas of={Stories.HeaderNavy} />
 
 ## Accesibilidad
 

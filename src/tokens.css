@@ -159,6 +159,14 @@
 
   --number-highlight: var(--fl-blue-700);
 
+  /* Banda de tablero (PageHeader/CardHeader navy): fondo navy con texto claro y cuña de acento. */
+  --banner: var(--fl-navy-800);
+  --banner-foreground: var(--fl-neutral-0);
+  --banner-accent: var(--fl-blue-500);
+  /* Estado seleccionado lleno (Chip selected). */
+  --selected: var(--fl-navy-800);
+  --selected-foreground: var(--fl-neutral-0);
+
   /*
     Vértices curvos (manual GCBA 2026): sm controles chicos, md botones, lg diálogos/popovers/placas,
     xl y 2xl superficies (cards, tablas). Escala monótona: antes `--radius-2xl` no estaba definido y caía
@@ -227,6 +235,13 @@
 
   --number-highlight: var(--fl-blue-300);
 
+  --banner: var(--fl-navy-800);
+  --banner-foreground: var(--fl-neutral-0);
+  --banner-accent: var(--fl-blue-500);
+  /* La card oscura ya es navy-900: el seleccionado sube a azul para destacar. */
+  --selected: var(--fl-blue-700);
+  --selected-foreground: var(--fl-neutral-0);
+
   --shadow-surface: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
   --shadow-float: 0 1px 2px rgb(0 0 0 / 0.5), 0 16px 40px -16px rgb(0 0 0 / 0.8);
   --hairline: color-mix(in srgb, var(--fl-neutral-0) 10%, transparent);
@@ -278,6 +293,12 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   --color-number-highlight: var(--number-highlight);
+
+  --color-banner: var(--banner);
+  --color-banner-foreground: var(--banner-foreground);
+  --color-banner-accent: var(--banner-accent);
+  --color-selected: var(--selected);
+  --color-selected-foreground: var(--selected-foreground);
 
   /* Escala tipografica global: S1 = mas grande, S7 = mas chico.
      S4 (16px) coincide con el header de marca definido en brand-theme. */

@@ -23,7 +23,11 @@ Contenedor compacto para los filtros de una vista. Sólo maqueta: no sabe qué s
 - `chips?`: filtros activos. Van **en la misma fila** si hay lugar y bajan si no. Sin chips (`undefined`, `null`, `false` o `[]`) no se reserva ninguna fila.
 - `sticky` (default `true`) y `top` (default `0`; número = px o cualquier valor CSS): se fija arriba al scrollear, con `backdrop-blur`. Si hay un navbar fijo, pasá su alto en `top`.
 
-Acepta las props de un `div` y `classNames`.
+- `variant?: "card" | "bar"` (default `card`): `bar` es una banda de ancho completo, fondo `card` y borde inferior hairline, sin sombra ni radio; pensada para quedar sticky arriba del tablero.
+- `aside?`: texto meta a la derecha (ej. "Último mes cargado: Octubre"), antes de `actions`.
+- `FilterBarField` (`label`, `htmlFor?`): campo con rótulo de 10px en mayúsculas y tracking ancho sobre el control. Pasá `htmlFor` con el `id` del control para asociarlo.
+
+Acepta las props de un `div` y `classNames` (`root`, `controls`, `chips`, `aside`, `actions`).
 
 <ArgTypes of={Stories} />
 
@@ -46,6 +50,10 @@ Slots de `classNames` (`data-slot="filter-bar-<parte>"`): `root` (`filter-bar`),
 ### Sticky
 
 <Canvas of={Stories.Sticky} />
+
+### Bar (tablero)
+
+<Canvas of={Stories.Bar} />
 
 ## Accesibilidad
 

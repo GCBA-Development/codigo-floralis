@@ -11,3 +11,13 @@ export const Default: Story = { args: { label: "Comuna 1", onRemove: () => {} } 
 export const Personalizado: Story = {
   args: { label: "Comuna 1", onRemove: () => {}, className: "rounded-md", classNames: { icon: "size-4" } },
 }
+
+/** Chip de prestación: cuadradito de color y, seleccionado, navy lleno. Se usa como toggle. */
+export const ConSwatch: Story = {
+  render: () => (
+    <div className="flex gap-2">
+      <Chip label="Poda" swatch="#00642f" selected onRemove={() => {}} />
+      <Chip label="Extracción" swatch="#cb3232" selected={false} onRemove={() => {}} />
+    </div>
+  ),
+}

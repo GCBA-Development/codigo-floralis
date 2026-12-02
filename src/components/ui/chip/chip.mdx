@@ -21,11 +21,18 @@ Chip removible para mostrar un filtro activo. Al hacer clic se quita.
 
 `label: string` y `onRemove: () => void`, ambas obligatorias.
 
+- `swatch?: string`: color CSS del cuadradito de 10px a la izquierda (decorativo, `aria-hidden`).
+- `selected?: boolean`: modo toggle. `true` pinta el chip navy lleno (`bg-selected`), `false` lo deja neutro; en ambos casos se oculta la X, se expone `aria-pressed` y `onRemove` actúa como toggle. Sin definir, el chip es removible como siempre.
+
 ## Ejemplos
 
 ### Default
 
 <Canvas of={Stories.Default} />
+
+### Con swatch y selección
+
+<Canvas of={Stories.ConSwatch} />
 
 ## Accesibilidad
 

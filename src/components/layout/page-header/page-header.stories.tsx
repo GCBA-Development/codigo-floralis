@@ -65,3 +65,14 @@ export const TituloLargo: Story = {
 export const Large: Story = {
   args: { size: "lg", eyebrow: "Panel general", title: "Título de la página", subtitle: "Descripción breve de la sección", actions: dosAcciones },
 }
+
+/** Banda navy de tablero: título blanco, línea de contexto y acción clara a la derecha. */
+export const Navy: Story = {
+  args: {
+    tone: "navy",
+    wedge: true,
+    title: "Tablero de arbolado",
+    subtitle: "Ciudad · a octubre 2026 · plan base",
+    actions: [{ id: "imprimir", label: "Imprimir / PDF", icon: Download01Icon }],
+  },
+}

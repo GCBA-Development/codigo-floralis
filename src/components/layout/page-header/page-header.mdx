@@ -22,6 +22,7 @@ Encabezado estándar de página: `[start] [título + subtítulo centrado] [accio
 - `actions?: readonly PageHeaderAction[]`: acciones como datos (`label`, `onClick` o `href`, `icon`, `disabled`, `loading`, `variant: "primary" | "outline"`, `destructive`). Los `href` usan el link inyectado por `LinkComponentProvider`.
 - `maxVisibleActions?` (default `2`): hasta cuántas acciones se muestran como botones en desktop.
 - `end?`: contenido custom que no es una lista de botones (badge de estado, selector). Si vienen `end` y `actions`, se muestran ambos (`end` primero).
+- `tone?: "default" | "navy"` y `wedge?: boolean`: con `navy` el encabezado es una banda de ancho completo (fondo `banner`, título de 22px en blanco, subtítulo de 12px al 70 %, acciones claras a la derecha). `wedge` agrega la cuña diagonal azul en el borde derecho. Con `navy` se ignoran `size` y `eyebrow`.
 - `size?`: `md` (default, pantallas de gestión) o `lg` (portadas), con `eyebrow?` solo en `lg`.
 
 ## `actions` vs `end`
@@ -80,6 +81,10 @@ Se resuelve con CSS (breakpoint `md`), sin JS: no hay saltos de hidratación.
 ### Large
 
 <Canvas of={Stories.Large} />
+
+### Navy (tablero)
+
+<Canvas of={Stories.Navy} />
 
 ## Accesibilidad
 

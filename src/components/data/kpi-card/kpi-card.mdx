@@ -20,6 +20,8 @@ Tarjeta de indicador con una cifra grande, su etiqueta y un sufijo opcional.
 
 `label`, `value: number`, `suffix?`, `variant: "primary" | "secondary"`, `loading`.
 
+`tone?: "default" | "positive" | "negative" | "info"` y `context?`: estilo de tablero. Rótulo de 11px en mayúsculas, cifra de 28px con el color del tono (success, destructive, info), línea de contexto de 11px en gris y subrayado corto del mismo color. Sin `tone` la card no cambia; con cualquier valor (incluido `default`) pasa al estilo de tablero. Para agruparlas en fila usá `KpiStrip`.
+
 ## Ejemplos
 
 ### Primary
@@ -33,6 +35,10 @@ Tarjeta de indicador con una cifra grande, su etiqueta y un sufijo opcional.
 ### Cargando
 
 <Canvas of={Stories.Loading} />
+
+### Tonos
+
+<Canvas of={Stories.Tonos} />
 
 ## Accesibilidad
 
@@ -52,6 +58,6 @@ Tarjeta de indicador con una cifra grande, su etiqueta y un sufijo opcional.
 
 ## Personalización
 
-`KpiCard` acepta `className`, `style` y las props de un `div` en la raíz, e `icon` (decorativo) a la izquierda del rótulo. Slots de `classNames` (`data-slot="kpi-card-<parte>"`): `root`, `icon`, `label`, `value`, `suffix`. Ver [guía de personalización](?path=/docs/gcba-guia-personalizacion--docs).
+`KpiCard` acepta `className`, `style` y las props de un `div` en la raíz, e `icon` (decorativo) a la izquierda del rótulo. Slots de `classNames` (`data-slot="kpi-card-<parte>"`): `root`, `icon`, `label`, `value`, `suffix`, `context`, `underline`. Ver [guía de personalización](?path=/docs/gcba-guia-personalizacion--docs).
 
 <Canvas of={Stories.Personalizado} />
