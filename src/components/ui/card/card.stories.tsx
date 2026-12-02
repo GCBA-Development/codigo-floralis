@@ -13,3 +13,13 @@ export const Default: Story = {
     </Card>
   ),
 }
+
+/** Override por `className` y `style`: radio y fondo propios (tu clase gana sobre la de la librería). */
+export const Personalizado: Story = {
+  render: () => (
+    <Card className="rounded-lg bg-muted shadow-none" style={{ maxWidth: 320 }}>
+      <CardTitle className="text-s4">Título</CardTitle>
+      <CardContent>Contenido de la tarjeta</CardContent>
+    </Card>
+  ),
+}

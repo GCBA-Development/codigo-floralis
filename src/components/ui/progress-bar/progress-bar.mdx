@@ -1,0 +1,50 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as Stories from "./progress-bar.stories";
+
+<Meta of={Stories} />
+
+# ProgressBar
+
+Barra de avance de una magnitud conocida (p. ej. 60 % de ejecución).
+
+## Cuándo usarlo
+
+- Mostrar una fracción de un total.
+
+## Cuándo NO usarlo
+
+- Espera de duración desconocida: usá `Loading`.
+- Participación de cada fila en una tabla: ya lo resuelve `BreakdownTable`.
+
+## Props clave
+
+`value`: fracción de **0 a 1** (0.4 = 40 %); lo que queda fuera de rango se acota y un valor que no es número cuenta como 0. `tone: "default" | "success" | "warning" | "destructive"`, `size: "sm" | "md" | "lg"` (1 / 1,5 / 2,5 en la escala de Tailwind), `label` (nombre accesible). Acepta las props de un `div` y `classNames`.
+
+<ArgTypes of={Stories} />
+
+## Personalización
+
+Slots de `classNames`: `root` (`data-slot="progress-bar"`, la pista) y `fill` (`data-slot="progress-bar-fill"`, el relleno). Ver [guía de personalización](?path=/docs/gcba-guia-personalizacion--docs).
+
+<Canvas of={Stories.Personalizado} />
+
+## Ejemplos
+
+### Default
+
+<Canvas of={Stories.Default} />
+
+### Tonos
+
+<Canvas of={Stories.Tonos} />
+
+### Tamaños
+
+<Canvas of={Stories.Tamanos} />
+
+## Accesibilidad
+
+- `role="progressbar"` con `aria-valuemin="0"`, `aria-valuemax="100"` y `aria-valuenow` (entero, redondeado).
+- Pasá siempre `label` (o `aria-labelledby`): sin nombre, el valor no dice qué mide.
+- El color nunca es la única señal: mostrá el porcentaje en texto cuando importe.
+- La transición se desactiva con `prefers-reduced-motion`.

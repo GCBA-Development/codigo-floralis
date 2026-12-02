@@ -41,7 +41,7 @@ export default defineConfig({
   test: {
     projects: [{
       extends: true,
-      test: { name: 'unit', environment: 'node', include: ['src/**/*.test.ts'] }
+      test: { name: 'unit', environment: 'node', include: ['src/**/*.test.{ts,tsx}'] }
     }, {
       extends: true,
       plugins: [

@@ -46,3 +46,9 @@ Con `loading` se enmascara sólo el valor: `label` y `subtitle` se ven siempre, 
 **Don't**
 
 - No lo uses para valores que cambian rápido sin región `aria-live`.
+
+## Personalización
+
+`StatCard` acepta `className`, `style` y las props de un `div` en la raíz, e `icon` (decorativo) a la izquierda del rótulo. Slots de `classNames` (`data-slot="stat-card-<parte>"`): `root`, `icon`, `label`, `value`, `subtitle`. Ver [guía de personalización](?path=/docs/gcba-guia-personalizacion--docs).
+
+<Canvas of={Stories.Personalizado} />

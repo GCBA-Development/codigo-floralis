@@ -1,0 +1,55 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as Stories from "./error-state.stories";
+
+<Meta of={Stories} />
+
+# ErrorState
+
+Mismo layout que `EmptyState`, para cuando algo falló. Tiene `role="alert"`: los lectores de pantalla lo anuncian al aparecer. El acento destructivo se limita al ícono.
+
+## Cuándo usarlo
+
+- Falló la carga de una sección (tabla, gráfico, tarjeta).
+
+## Cuándo NO usarlo
+
+- Errores de un campo de formulario: usá `error` de `Field`.
+- Notificaciones pasajeras: usá `toast`.
+- No hay datos pero no hubo falla: usá `EmptyState`.
+
+## Props clave
+
+`title?` (default "No se pudo cargar la información"), `description?`, `icon?`, `onRetry?` (muestra el botón), `retryLabel?` (default "Reintentar"). Acepta las props de un `div` y `classNames`.
+
+<ArgTypes of={Stories} />
+
+## Personalización
+
+Slots de `classNames` (`data-slot="error-state-<parte>"`): `root`, `icon`, `title`, `description`, `action`. Ver [guía de personalización](?path=/docs/gcba-guia-personalizacion--docs).
+
+<Canvas of={Stories.Personalizado} />
+
+## Ejemplos
+
+### Default
+
+<Canvas of={Stories.Default} />
+
+### Con reintento
+
+<Canvas of={Stories.ConReintento} />
+
+## Accesibilidad
+
+- `role="alert"`: si ya está en pantalla al cargar la página, no se anuncia; es esperable.
+- El botón de reintento es un `button` con foco visible.
+
+## Do / Don't
+
+**Do**
+
+- Explicá qué pasó y ofrecé reintentar.
+
+**Don't**
+
+- No muestres mensajes técnicos del servidor.

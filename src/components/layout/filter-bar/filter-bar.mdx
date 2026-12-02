@@ -1,0 +1,63 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as Stories from "./filter-bar.stories";
+
+<Meta of={Stories} />
+
+# FilterBar
+
+Contenedor compacto para los filtros de una vista. Sólo maqueta: no sabe qué se filtra ni cómo; los controles, los chips y las acciones los pone quien lo usa.
+
+## Cuándo usarlo
+
+- Una fila de filtros arriba de una vista de datos, que conviene dejar a mano al scrollear.
+
+## Cuándo NO usarlo
+
+- Un formulario de búsqueda largo: usá `Field` dentro de una `Card`.
+- El encabezado de la página: usá `PageHeader`.
+
+## Props clave
+
+- `children`: los controles de filtro.
+- `actions?`: a la derecha (p. ej. "Buscar").
+- `chips?`: filtros activos. Van **en la misma fila** si hay lugar y bajan si no. Sin chips (`undefined`, `null`, `false` o `[]`) no se reserva ninguna fila.
+- `sticky` (default `true`) y `top` (default `0`; número = px o cualquier valor CSS): se fija arriba al scrollear, con `backdrop-blur`. Si hay un navbar fijo, pasá su alto en `top`.
+
+Acepta las props de un `div` y `classNames`.
+
+<ArgTypes of={Stories} />
+
+## Personalización
+
+Slots de `classNames` (`data-slot="filter-bar-<parte>"`): `root` (`filter-bar`), `controls`, `chips`, `actions`. Ver [guía de personalización](?path=/docs/gcba-guia-personalizacion--docs).
+
+<Canvas of={Stories.Personalizado} />
+
+## Ejemplos
+
+### Default
+
+<Canvas of={Stories.Default} />
+
+### Con chips
+
+<Canvas of={Stories.ConChips} />
+
+### Sticky
+
+<Canvas of={Stories.Sticky} />
+
+## Accesibilidad
+
+- Es un `div` sin rol: si agrupa un formulario de búsqueda, pasale `role="search"` y `aria-label`.
+- El orden del DOM es controles, chips, acciones: es el orden de tabulación.
+
+## Do / Don't
+
+**Do**
+
+- Mantenela baja: pocos controles y chips para lo activo.
+
+**Don't**
+
+- No metas lógica de filtrado adentro: manejala en la vista.
