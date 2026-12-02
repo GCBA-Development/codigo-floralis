@@ -15,3 +15,15 @@ export const LoadingUnknownLabel: Story = { args: { label: "", value: 0, loading
 export const Personalizado: Story = {
   args: { label: "Cobertura", value: 82, suffix: "%", className: "rounded-none", classNames: { value: "text-s3", suffix: "text-muted-foreground" } },
 }
+
+/** Estilo de tablero: el color del tono es el dato. */
+export const Tonos: Story = {
+  render: () => (
+    <div className="flex gap-3">
+      <KpiCard label="Ejecutado" value={87} suffix="%" tone="positive" context="+4 pts vs. mes anterior" />
+      <KpiCard label="Desvío" value={12} suffix="%" tone="negative" context="sobre el plan" />
+      <KpiCard label="Árboles" value={1840} tone="info" context="plantados en el año" />
+      <KpiCard label="Reclamos" value={320} tone="default" context="abiertos" />
+    </div>
+  ),
+}

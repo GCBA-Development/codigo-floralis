@@ -1,0 +1,45 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as Stories from "./kpi-strip.stories";
+
+<Meta of={Stories} />
+
+# KpiStrip
+
+Una sola card blanca con borde fino que agrupa `KpiCard` en fila, con divisores verticales hairline entre sí y 16px de padding.
+
+## Cuándo usarlo
+
+- La banda de indicadores de arriba de un tablero, con `KpiCard tone="..."` para que el color diga el estado.
+
+## Cuándo NO usarlo
+
+- Cards sueltas con borde propio: usá `KpiCard` solo.
+- Cifras con subtítulo: usá `StatCard`.
+
+## Props clave
+
+`children` (los `KpiCard`), `classNames` (`root`, `grid`) y las props de un `div`. Los `KpiCard` hijos se aplanan solos (sin borde propio ni radio). Responsive: 2 columnas en mobile y `auto-fit` (mínimo 11rem) desde `md`.
+
+## Ejemplos
+
+### Default
+
+<Canvas of={Stories.Default} />
+
+### Mobile
+
+<Canvas of={Stories.Mobile} />
+
+## Accesibilidad
+
+- Es un `div` sin rol; el orden del DOM es el de lectura. Cada `KpiCard` ya expone rótulo y cifra como texto plano.
+
+## Do / Don't
+
+**Do**
+
+- Entre 3 y 6 indicadores por banda.
+
+**Don't**
+
+- No mezcles `KpiCard` con y sin `tone` en la misma banda.

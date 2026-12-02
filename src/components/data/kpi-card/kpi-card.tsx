@@ -4,7 +4,17 @@ import { Text } from "@/components/ui/text"
 import { cn } from "@/lib/utils"
 export type Kpi = { label: string; value: number; suffix?: string }
 
-export type KpiCardSlot = "root" | "icon" | "label" | "value" | "suffix"
+export type KpiCardSlot = "root" | "icon" | "label" | "value" | "suffix" | "context" | "underline"
+
+export type KpiTone = "default" | "positive" | "negative" | "info"
+
+// `value` colorea la cifra y `underline` el subrayado corto: el color es el dato.
+const TONE_CLASSES: Record<KpiTone, { value: string; underline: string }> = {
+  default: { value: "text-foreground", underline: "bg-foreground" },
+  positive: { value: "text-success", underline: "bg-success" },
+  negative: { value: "text-destructive", underline: "bg-destructive" },
+  info: { value: "text-info", underline: "bg-info" },
+}
 
 type KpiCardProps = Kpi &
   Omit<React.ComponentProps<"div">, "children"> & {
@@ -16,6 +26,13 @@ type KpiCardProps = Kpi &
      * Conviene uno de largo parecido al real (p. ej. "Prestación con más casos").
      */
     labelPlaceholder?: string
+    /**
+     * Estilo de tablero: rótulo en mayúsculas, cifra de 28px con el color del tono y subrayado corto del mismo color.
+     * Sin `tone` la card se ve como siempre; con cualquier valor (incluido `default`) pasa al estilo de tablero.
+     */
+    tone?: KpiTone
+    /** Línea de contexto bajo la cifra (11px, gris). Solo con `tone`. */
+    context?: React.ReactNode
     /** Ícono opcional a la izquierda del rótulo (decorativo: se oculta a lectores de pantalla). */
     icon?: React.ReactNode
     /** Clases por parte; se fusionan con `cn`, así que ganan sobre las de la librería. */
@@ -43,12 +60,15 @@ export function KpiCard({
   variant = "secondary",
   labelPlaceholder = DEFAULT_LABEL_PLACEHOLDER,
   icon,
+  tone,
+  context,
   classNames,
   className,
   ...props
 }: KpiCardProps) {
   const isHighlight = variant === "primary"
   const labelLoading = loading && !label
+  const toneClasses = tone ? TONE_CLASSES[tone] : undefined
 
   return (
     <div
@@ -72,7 +92,7 @@ export function KpiCard({
           variant="caption"
           data-slot="kpi-card-label"
           title={label || undefined}
-          className={cn("line-clamp-2", classNames?.label)}
+          className={cn("line-clamp-2", toneClasses && "text-[11px] font-bold tracking-[0.08em] uppercase", classNames?.label)}
           loading={labelLoading}
         >
           {labelLoading ? labelPlaceholder : label}
@@ -84,7 +104,11 @@ export function KpiCard({
         data-slot="kpi-card-value"
         className={cn(
           "block whitespace-nowrap leading-none tracking-tight tabular-nums",
-          isHighlight ? "text-[clamp(1.5rem,14cqw,2.25rem)] font-bold" : "text-[clamp(1.125rem,11cqw,1.5rem)] font-semibold",
+          toneClasses
+            ? cn("text-[28px] font-bold", toneClasses.value)
+            : isHighlight
+              ? "text-[clamp(1.5rem,14cqw,2.25rem)] font-bold"
+              : "text-[clamp(1.125rem,11cqw,1.5rem)] font-semibold",
           classNames?.value,
         )}
         loading={loading}
@@ -96,6 +120,20 @@ export function KpiCard({
           </span>
         ) : null}
       </Text>
+      {toneClasses ? (
+        <div className="flex flex-col gap-1.5">
+          {context ? (
+            <div data-slot="kpi-card-context" className={cn("text-[11px] leading-snug text-muted-foreground", classNames?.context)}>
+              {context}
+            </div>
+          ) : null}
+          <span
+            aria-hidden
+            data-slot="kpi-card-underline"
+            className={cn("block h-0.5 w-1/2 rounded-full", toneClasses.underline, classNames?.underline)}
+          />
+        </div>
+      ) : null}
     </div>
   )
 }
