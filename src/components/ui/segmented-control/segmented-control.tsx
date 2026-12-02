@@ -82,7 +82,7 @@ export function SegmentedControl<T extends string>({
             data-slot="segmented-control-option"
             onClick={() => onValueChange(option.value)}
             className={cn(
-              "inline-flex items-center justify-center rounded-md font-medium whitespace-nowrap text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 aria-checked:bg-card aria-checked:text-foreground aria-checked:ring-1 aria-checked:ring-(--hairline) motion-reduce:transition-none",
+              "inline-flex items-center justify-center rounded-md font-medium whitespace-nowrap text-secondary transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 aria-checked:bg-card aria-checked:text-foreground aria-checked:ring-1 aria-checked:ring-(--hairline) motion-reduce:transition-none",
               SIZE_CLASSES[size],
               classNames?.option,
             )}
