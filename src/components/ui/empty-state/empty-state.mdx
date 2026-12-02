@@ -1,0 +1,54 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as Stories from "./empty-state.stories";
+
+<Meta of={Stories} />
+
+# EmptyState
+
+Estado vacío compacto: ícono opcional, título, descripción y una acción. Se centra en su contenedor y no ocupa la pantalla.
+
+## Cuándo usarlo
+
+- Una lista, tabla o gráfico sin datos (con filtros que no devuelven nada, o antes de la primera carga).
+
+## Cuándo NO usarlo
+
+- Un error de carga: usá `ErrorState`.
+- Mientras se cargan los datos: usá `Skeleton` o `loading` del componente.
+
+## Props clave
+
+`title`, `description?`, `icon?`, `action?`. Acepta las props de un `div` (`className`, `style`, `id`, `aria-*`, `data-*`) y `classNames` por parte.
+
+<ArgTypes of={Stories} />
+
+## Personalización
+
+Slots de `classNames` (cada uno tiene `data-slot="empty-state-<parte>"`): `root`, `icon`, `title`, `description`, `action`. Ver [guía de personalización](?path=/docs/gcba-guia-personalizacion--docs).
+
+<Canvas of={Stories.Personalizado} />
+
+## Ejemplos
+
+### Default
+
+<Canvas of={Stories.Default} />
+
+### Con ícono y acción
+
+<Canvas of={Stories.ConIconoYAccion} />
+
+## Accesibilidad
+
+- El ícono es decorativo (`aria-hidden`).
+- No es una región viva: no se anuncia al aparecer. Si el vacío es resultado de una acción del usuario, anunciá el cambio con una región `aria-live` aparte.
+
+## Do / Don't
+
+**Do**
+
+- Decí qué hacer ahora ("Probá con otros filtros").
+
+**Don't**
+
+- No lo uses para errores.

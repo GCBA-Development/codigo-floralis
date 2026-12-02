@@ -4,7 +4,7 @@ import { Text } from "./text"
 const meta: Meta<typeof Text> = {
   title: "GCBA/UI/Text",
   component: Text,
-  argTypes: { variant: { control: "select", options: ["pageTitle", "header", "subtitle", "body", "label", "muted", "link", "number"] } },
+  argTypes: { variant: { control: "select", options: ["pageTitle", "header", "subtitle", "body", "label", "caption", "muted", "link", "number"] } },
   args: { children: "Texto de ejemplo" },
 }
 export default meta

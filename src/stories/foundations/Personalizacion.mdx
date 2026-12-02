@@ -1,0 +1,44 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="GCBA/Guia personalizacion" />
+
+# Guía de personalización
+
+Todo componente de la librería se puede ajustar desde la app, sin forkearlo. El contrato es el mismo en todos.
+
+## La raíz: `className`, `style` y props nativas
+
+La raíz acepta `className` y `style`, y el resto de las props nativas de su elemento (`id`, `aria-*`, `data-*`, handlers). `className` se fusiona con `tailwind-merge`: **tus clases ganan** sobre las de la librería cuando chocan (pasar `rounded-none` quita el radio por defecto).
+
+## Las partes internas: `classNames`
+
+Los componentes con partes aceptan `classNames`, un objeto parcial con una clase por parte (`root`, `label`, `value`...). Cada una se fusiona igual que `className`. Los slots de cada componente están en su página.
+
+## Desde CSS: `data-slot`
+
+Cada parte lleva `data-slot="<componente>-<parte>"` (`kpi-card`, `kpi-card-value`, `filter-bar-chips`...). Sirve para estilar desde una hoja de estilos sin tocar el JSX.
+
+## Ejemplo
+
+```tsx
+<KpiCard
+  label="Pendientes"
+  value={320}
+  className="rounded-none"                      // raíz
+  style={{ minWidth: 220 }}                     // raíz
+  classNames={{ value: "text-s2", label: "text-foreground" }} // partes
+/>
+```
+
+```css
+/* Desde CSS */
+[data-slot="kpi-card-value"] {
+  letter-spacing: -0.02em;
+}
+```
+
+## Reglas
+
+- Usá tokens (`bg-card`, `text-muted-foreground`, `rounded-xl`), no colores ni radios sueltos: así el tema oscuro y la escala de radios siguen funcionando.
+- Los componentes compuestos (`Table`, `Card`) exponen sus partes como componentes, cada uno con su `className` y su `data-slot`.
+- La tipografía es la escala `text-s1`..`text-s7`; el contenido no baja de `text-s6` (12 px).

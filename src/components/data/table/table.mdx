@@ -59,3 +59,9 @@ Todas aceptan las props del elemento HTML correspondiente. `TableSortableHead` e
 
 - No uses tablas para maquetar.
 - No dependas del color para marcar filas importantes.
+
+## Personalización
+
+`Table` es la tabla con su contenedor de scroll: `className` va a la `<table>` y `classNames` acepta `root` (el contenedor, `data-slot="table-root"`) y `table`. Las partes (`TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableSortableHead`, `TableCell`) son componentes con su `className`, sus props nativas y su `data-slot`. `TableHead` y `TableCell` aceptan `numeric` (alineado a la derecha, cifras tabulares). `TableSortableHead` acepta `classNames` `{ button, icon }`. Ver [guía de personalización](?path=/docs/gcba-guia-personalizacion--docs).
+
+<Canvas of={Stories.Numerica} />

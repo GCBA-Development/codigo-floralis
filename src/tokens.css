@@ -159,11 +159,16 @@
 
   --number-highlight: var(--fl-blue-700);
 
-  /* Vértices curvos (manual GCBA 2026): sm controles chicos, md botones, lg diálogos/popovers/placas, xl tarjetas. */
-  --radius-sm: 0.25rem;
+  /*
+    Vértices curvos (manual GCBA 2026): sm controles chicos, md botones, lg diálogos/popovers/placas,
+    xl y 2xl superficies (cards, tablas). Escala monótona: antes `--radius-2xl` no estaba definido y caía
+    al 1rem de Tailwind, así que `rounded-2xl` quedaba MÁS chico que `rounded-xl` (1.5rem).
+  */
+  --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
 
   /* Elevación premium: sombras largas, tenues y teñidas con el azul de marca. */
   --shadow-surface: 0 1px 2px color-mix(in srgb, var(--fl-navy-800) 4%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--fl-navy-800) 12%, transparent);
@@ -297,6 +302,7 @@
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
   --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
 }
 
 body {

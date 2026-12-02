@@ -35,3 +35,18 @@ export const WithFooter: Story = {
     </Table>
   ),
 }
+
+/** Columnas numéricas (`numeric`) alineadas a la derecha con cifras tabulares, y override por `classNames`/`className`. */
+export const Numerica: Story = {
+  render: () => (
+    <Table classNames={{ root: "rounded-xl border border-border" }}>
+      <TableHeader>
+        <TableRow><TableHead>Comuna</TableHead><TableHead numeric>Cantidad</TableHead></TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow><TableCell>1</TableCell><TableCell numeric>1.120</TableCell></TableRow>
+        <TableRow><TableCell>2</TableCell><TableCell numeric>85</TableCell></TableRow>
+      </TableBody>
+    </Table>
+  ),
+}
