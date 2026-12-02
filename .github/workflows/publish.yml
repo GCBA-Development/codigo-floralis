@@ -49,7 +49,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
-      id-token: write # procedencia (provenance) firmada por GitHub Actions
+      id-token: write # Trusted Publishing: npm valida el OIDC de este workflow, sin token (y firma la procedencia)
     env:
       TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
     steps:
@@ -61,6 +61,8 @@ jobs:
           node-version: 22
           cache: npm
           registry-url: https://registry.npmjs.org
+      # Trusted Publishing (OIDC) requiere npm >= 11.5.1; Node 22 trae npm 10.
+      - run: npm install -g npm@^11.5.1
       - name: Verificar que el tag coincide con package.json
         run: |
           set -euo pipefail
@@ -76,6 +78,4 @@ jobs:
       - name: Publicar en npmjs.com (falla si la version ya existe)
         run: |
           set -euo pipefail
-          npm publish --access public --provenance || { echo "::error::npm publish fallo; revisá NPM_TOKEN o si la version ya esta publicada"; exit 1; }
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          npm publish --access public || { echo "::error::npm publish fallo; revisá el Trusted Publisher en npmjs.com o si la version ya esta publicada"; exit 1; }
