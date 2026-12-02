@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import { Button } from "@/components/ui/button"
 import { Chip } from "@/components/ui/chip"
-import { FilterBar } from "./filter-bar"
+import { FilterBar, FilterBarField } from "./filter-bar"
 
 const meta: Meta<typeof FilterBar> = { title: "GCBA/Layout/FilterBar", component: FilterBar }
 export default meta
@@ -50,4 +50,24 @@ export const Sticky: Story = {
 /** Override por `classNames`, `className` y `style`: sin sombra y con el espaciado más ajustado. */
 export const Personalizado: Story = {
   args: { ...ConChips.args, className: "shadow-none", classNames: { root: "rounded-lg px-2", actions: "gap-1" } },
+}
+
+/** Banda sticky de ancho completo con rótulos en mayúsculas y texto meta a la derecha. */
+export const Bar: Story = {
+  args: {
+    variant: "bar",
+    sticky: false,
+    children: (
+      <>
+        <FilterBarField label="Comuna">
+          <Control>Todas</Control>
+        </FilterBarField>
+        <FilterBarField label="Año">
+          <Control>2026</Control>
+        </FilterBarField>
+      </>
+    ),
+    aside: "Último mes cargado: Octubre",
+    actions: <Button size="sm">Actualizar</Button>,
+  },
 }
