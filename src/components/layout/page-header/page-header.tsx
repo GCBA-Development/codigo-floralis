@@ -32,6 +32,13 @@ export interface PageHeaderProps {
    * `"compact"` y `"large"` están deprecados: usá `"md"` y `"lg"`.
    */
   size?: "md" | "lg" | "compact" | "large"
+  /**
+   * `default`: encabezado editorial con línea inferior. `navy`: banda de ancho completo con fondo navy, título blanco de 22px
+   * y subtítulo de 12px (línea de contexto). Con `navy` se ignoran `size` y `eyebrow`.
+   */
+  tone?: "default" | "navy"
+  /** Cuña diagonal azul en el borde derecho. Solo con `tone="navy"`. */
+  wedge?: boolean
 }
 
 export function PageHeader({
@@ -43,32 +50,49 @@ export function PageHeader({
   maxVisibleActions = DEFAULT_MAX_VISIBLE_ACTIONS,
   eyebrow,
   size = "md",
+  tone = "default",
+  wedge = false,
 }: PageHeaderProps) {
-  const large = size === "lg" || size === "large"
+  const isNavy = tone === "navy"
+  const large = !isNavy && (size === "lg" || size === "large")
   const hasActions = actions !== undefined && actions.length > 0
   // Misma altura de línea que el h1: centra start y acciones con la primera línea del título aunque haya subtítulo.
   const lineBox = large ? "h-[1.25em] text-s1" : "h-[1.33em] text-s2"
   return (
     <header
+      data-tone={tone}
       className={cn(
         // Encabezado editorial: título alineado a la izquierda, acciones a la derecha y una línea fina que cierra el bloque.
-        "flex flex-wrap items-start gap-x-4 gap-y-3 border-b border-(--hairline)",
-        large ? "rise-in gap-x-6 pb-6" : "pb-5"
+        "flex flex-wrap items-start gap-x-4 gap-y-3",
+        isNavy
+          ? "relative w-full items-center overflow-hidden bg-banner px-6 py-5 text-banner-foreground"
+          : cn("border-b border-(--hairline)", large ? "rise-in gap-x-6 pb-6" : "pb-5")
       )}
     >
+      {isNavy && wedge ? (
+        <span
+          aria-hidden
+          data-slot="page-header-wedge"
+          className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-banner-accent [clip-path:polygon(40%_0,100%_0,100%_100%,0_100%)]"
+        />
+      ) : null}
       {start ? <div className={cn("flex shrink-0 items-center", lineBox)}>{start}</div> : null}
-      <div className={cn("flex min-w-0 flex-1 basis-0 flex-col", large ? "gap-2" : "gap-1.5")}>
+      <div className={cn("relative flex min-w-0 flex-1 basis-0 flex-col", large ? "gap-2" : "gap-1.5")}>
         {large && eyebrow ? (
           <span className="text-s7 font-semibold uppercase tracking-[0.16em] text-muted-foreground">{eyebrow}</span>
         ) : null}
-        {large ? (
+        {isNavy ? (
+          <h1 className="text-[22px] leading-tight font-bold tracking-[-0.015em] text-balance break-words text-banner-foreground">{title}</h1>
+        ) : large ? (
           <Text as="h1" variant="pageTitle" className="text-s1 leading-[1.25] font-bold tracking-[-0.02em] text-balance break-words">
             {title}
           </Text>
         ) : (
           <h1 className="text-s2 leading-[1.33] font-bold tracking-[-0.015em] text-balance break-words text-primary">{title}</h1>
         )}
-        {subtitle ? (
+        {subtitle && isNavy ? (
+          <div className="text-xs text-pretty text-banner-foreground/70">{subtitle}</div>
+        ) : subtitle ? (
           <Text
             as="div"
             variant="subtitle"
@@ -80,12 +104,12 @@ export function PageHeader({
       </div>
       {end ? (
         // En mobile baja a una fila propia de ancho completo; desde md se queda junto a las acciones.
-        <div className="order-last flex w-full flex-wrap items-center gap-2 md:order-none md:w-auto md:flex-nowrap">{end}</div>
+        <div className="relative order-last flex w-full flex-wrap items-center gap-2 md:order-none md:w-auto md:flex-nowrap">{end}</div>
       ) : null}
       {hasActions ? (
         <>
-          <PageHeaderDesktopActions actions={actions} maxVisible={maxVisibleActions} />
-          <PageHeaderMobileActions actions={actions} className={cn("flex shrink-0 items-center md:hidden", lineBox)} />
+          <PageHeaderDesktopActions actions={actions} maxVisible={maxVisibleActions} onNavy={isNavy} />
+          <PageHeaderMobileActions actions={actions} onNavy={isNavy} className={cn("relative flex shrink-0 items-center md:hidden", lineBox)} />
         </>
       ) : null}
     </header>
