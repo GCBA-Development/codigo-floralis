@@ -1,5 +1,11 @@
 # codigo-floralis
 
+## 0.17.0
+
+### Minor Changes
+
+- 295db3f: `Select` y `MultiSelect`: buscador opcional con `searchable` (más `searchPlaceholder` y `emptyMessage`). Filtra sin importar mayúsculas ni tildes; en el `MultiSelect`, con texto escrito se oculta "Seleccionar todo".
+
 ## 0.16.0
 
 ### Minor Changes
