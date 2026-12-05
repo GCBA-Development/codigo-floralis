@@ -33,7 +33,7 @@ Selector de lista cerrada (Base UI `Select`) en versión simple y `MultiSelect` 
 
 ## Props clave
 
-`Select` es el root de Base UI (`value`, `onValueChange`). `SelectTrigger`: `label`, `description`, `error`. `MultiSelect`: `options: { label, value }[]`, `value`, `onValueChange`, `placeholder`, `selectAllLabel` (`null` la oculta), `disabled`, `label`, `description`, `error`.
+`Select` es el root de Base UI (`value`, `onValueChange`), más `searchable`, `searchPlaceholder` y `emptyMessage` (cada `SelectItem` se filtra por su `label` o su texto). `SelectTrigger`: `label`, `description`, `error`. `MultiSelect`: `options: { label, value }[]`, `value`, `onValueChange`, `placeholder`, `selectAllLabel` (`null` la oculta), `disabled`, `label`, `description`, `error`, `searchable` (buscador arriba de la lista, sin importar mayúsculas ni tildes; con texto escrito se oculta "Seleccionar todo"), `searchPlaceholder`, `emptyMessage`.
 
 ## Ejemplos
 
@@ -52,6 +52,18 @@ Selector de lista cerrada (Base UI `Select`) en versión simple y `MultiSelect` 
 ### Múltiple
 
 <Canvas of={Stories.Multiple} />
+
+### Con buscador
+
+Para listas largas, en el simple y en el múltiple: `searchable`.
+
+<Canvas of={Stories.Searchable} />
+
+### Múltiple con buscador
+
+Para listas largas (por ejemplo, especies del censo): `searchable`.
+
+<Canvas of={Stories.MultipleSearchable} />
 
 ### Múltiple sin "Seleccionar todo"
 

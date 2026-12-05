@@ -93,5 +93,71 @@ export const Multiple: Story = {
     await waitFor(() => expect(trigger).toHaveTextContent("Comuna 3"))
   },
 }
+const ESPECIES = ["Fresno americano", "Plátano", "Jacarandá", "Tilo", "Ligustro", "Paraíso", "Tipa", "Lapacho"].map(
+  (label, index) => ({ value: String(index + 1), label }),
+)
+
+function SearchableDemo() {
+  const [value, setValue] = useState<string[]>(["1"])
+  return (
+    <div className="w-60">
+      <MultiSelect label="Especie" options={ESPECIES} value={value} onValueChange={setValue} searchable />
+    </div>
+  )
+}
+
+export const MultipleSearchable: Story = {
+  render: () => <SearchableDemo />,
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole("combobox", { name: /Especie/ })
+    await userEvent.click(trigger)
+    const search = await screen.findByRole("searchbox", { name: "Buscar..." })
+    await waitFor(() => expect(search).toHaveFocus())
+    // Sin tildes y en minúsculas encuentra "Plátano"; las demás se ocultan, también "Seleccionar todo".
+    await userEvent.type(search, "plat")
+    await waitFor(() => expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual(["Plátano"]))
+    // Marcar una opción filtrada no pierde la que ya estaba elegida y oculta.
+    await userEvent.click(screen.getByRole("option", { name: "Plátano" }))
+    await waitFor(() => expect(trigger).toHaveTextContent("2 seleccionados"))
+    await userEvent.clear(search)
+    await userEvent.type(search, "roble")
+    await waitFor(() => expect(screen.getByText("Sin resultados")).toBeVisible())
+  },
+}
+
+export const Searchable: Story = {
+  render: () => (
+    <Select searchable items={ESPECIES} defaultValue="1">
+      <SelectTrigger label="Especie" className="w-60">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {ESPECIES.map((especie) => (
+          <SelectItem key={especie.value} value={especie.value}>
+            {especie.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  ),
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole("combobox", { name: /Especie/ })
+    await userEvent.click(trigger)
+    const search = await screen.findByRole("searchbox", { name: "Buscar..." })
+    await waitFor(() => expect(search).toHaveFocus())
+    await expect(screen.getByText("Sin resultados")).not.toBeVisible()
+    await userEvent.type(search, "jacaranda")
+    await waitFor(() => expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual(["Jacarandá"]))
+    // Desde el buscador se baja a la lista con la flecha y se elige con Enter.
+    await userEvent.keyboard("{ArrowDown}{Enter}")
+    await waitFor(() => expect(trigger).toHaveTextContent("Jacarandá"))
+    // Al reabrir, la búsqueda arranca vacía.
+    await userEvent.click(trigger)
+    await waitFor(() => expect(screen.getAllByRole("option")).toHaveLength(ESPECIES.length))
+    await userEvent.type(await screen.findByRole("searchbox", { name: "Buscar..." }), "roble")
+    await waitFor(() => expect(screen.getByText("Sin resultados")).toBeVisible())
+  },
+}
+
 export const MultipleWithoutSelectAll: Story = { render: () => <MultiSelectDemo withSelectAll={false} /> }
 export const MultipleWithError: Story = { render: () => <MultiSelectDemo error="Elegí al menos una" /> }
