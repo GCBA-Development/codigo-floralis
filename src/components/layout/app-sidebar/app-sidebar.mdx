@@ -48,6 +48,22 @@ Si la navegación es data (rutas por rol, menú del BFF), usá `AppSidebarNav` d
 
 <Canvas of={Stories.ConNav} />
 
+## Grupos plegables
+
+Con `collapsible`, el título de cada grupo lo abre y lo cierra, y una línea separa los grupos. Sirve cuando hay muchas páginas.
+
+```tsx
+<AppSidebarNav collapsible groups={groups} />
+```
+
+- Arranca abierto solo el grupo de la ruta actual (según `activeHref`). Al navegar a una página de otro grupo, ese grupo se abre.
+- Lo que la persona abre o cierra se mantiene mientras `AppSidebar` siga montado, también en mobile.
+- Los `label` tienen que ser únicos: identifican al grupo.
+- Con el sidebar colapsado a íconos se muestran todos los íconos.
+- Armándolo a mano: `<AppSidebarGroup label="…" collapsible active={…}>`.
+
+<Canvas of={Stories.GruposPlegables} />
+
 ## Sub-items
 
 Los `AppSidebarSubItem` van como hijos de `AppSidebarItem`, junto al texto del ítem. Tienen que ser hijos directos (no los envuelvas en otro componente ni en un fragment): el ítem los lee para saber si alguno está activo.
