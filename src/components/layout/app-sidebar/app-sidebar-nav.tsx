@@ -6,7 +6,7 @@ import type { IconSvgElement } from "@hugeicons/react"
 import { AppSidebarGroup } from "./app-sidebar"
 import { AppSidebarContext } from "./app-sidebar-context"
 import { AppSidebarItem, AppSidebarSubItem } from "./app-sidebar-item"
-import type { ActiveMatch } from "./is-href-active"
+import { isAnyHrefActive, type ActiveMatch } from "./is-href-active"
 
 export interface AppSidebarNavSubItem {
   title: string
@@ -32,17 +32,24 @@ export interface AppSidebarNavProps {
   groups: readonly AppSidebarNavGroup[]
   /** Pisa el `loading` de `AppSidebar` (muestra el skeleton de cada grupo). */
   loading?: boolean
+  /** Cada grupo se abre y se cierra desde su título. Arranca abierto el de la ruta actual. */
+  collapsible?: boolean
 }
 
 /** Renderiza la navegación del sidebar a partir de datos. Va dentro de `AppSidebar`. */
-export function AppSidebarNav({ groups, loading }: AppSidebarNavProps) {
+export function AppSidebarNav({ groups, loading, collapsible }: AppSidebarNavProps) {
   const context = React.useContext(AppSidebarContext)
   const value = React.useMemo(() => ({ ...context, loading: loading ?? context.loading }), [context, loading])
 
   return (
     <AppSidebarContext.Provider value={value}>
       {groups.map((group) => (
-        <AppSidebarGroup key={group.label} label={group.label}>
+        <AppSidebarGroup
+          key={group.label}
+          label={group.label}
+          collapsible={collapsible}
+          active={isAnyHrefActive(context.activeHref, group.items.flatMap((item) => [item, ...(item.children ?? [])]))}
+        >
           {group.items.map((item) => (
             <AppSidebarItem key={item.href} href={item.href} icon={item.icon} badge={item.badge} match={item.match}>
               {item.title}

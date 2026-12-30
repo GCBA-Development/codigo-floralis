@@ -1,3 +1,4 @@
+import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, screen, userEvent, within } from "storybook/test"
 import { Camera01Icon, File01Icon, Home01Icon, Wallet01Icon } from "@hugeicons/core-free-icons"
@@ -99,11 +100,12 @@ export const SubItemsColapsado: StoryObj<typeof SubItemsSidebar> = {
   },
 }
 
-function NavSidebar(props: Omit<AppSidebarProps, "children">) {
+function NavSidebar({ collapsible, ...props }: Omit<AppSidebarProps, "children" | "collapsible"> & { collapsible?: boolean }) {
   return (
     <SidebarProvider>
       <AppSidebar {...props}>
         <AppSidebarNav
+          collapsible={collapsible}
           groups={[
             {
               label: "Módulos",
@@ -122,6 +124,10 @@ function NavSidebar(props: Omit<AppSidebarProps, "children">) {
                 { title: "Cámaras", href: "/camaras", icon: Camera01Icon },
               ],
             },
+            {
+              label: "Presupuesto",
+              items: [{ title: "Corridas", href: "/presupuesto/corridas", icon: Wallet01Icon }],
+            },
           ]}
         />
       </AppSidebar>
@@ -138,4 +144,45 @@ export const ConNav: StoryObj<typeof NavSidebar> = {
     await expect(canvas.getByRole("link", { name: "Nuevo" })).toHaveAttribute("aria-current", "page")
     await expect(canvas.getByRole("link", { name: /Reclamos/ })).not.toHaveAttribute("aria-current")
   },
+}
+
+function NavPlegable() {
+  const [activeHref, setActiveHref] = React.useState("/reclamos/nuevo")
+  return (
+    <>
+      <NavSidebar collapsible activeHref={activeHref} />
+      <button type="button" className="fixed right-4 bottom-4" onClick={() => setActiveHref("/presupuesto/corridas")}>
+        Ir a Corridas
+      </button>
+    </>
+  )
+}
+
+export const GruposPlegables: StoryObj<typeof NavPlegable> = {
+  render: () => <NavPlegable />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const modulos = canvas.getByRole("button", { name: "Módulos" })
+    const presupuesto = canvas.getByRole("button", { name: "Presupuesto" })
+    // Arranca abierto solo el grupo de la ruta actual.
+    await expect(modulos).toHaveAttribute("aria-expanded", "true")
+    await expect(presupuesto).toHaveAttribute("aria-expanded", "false")
+    await expect(canvas.queryByRole("link", { name: "Corridas" })).not.toBeInTheDocument()
+    // Al cambiar de ruta se abre el grupo nuevo y el anterior queda como estaba.
+    await userEvent.click(canvas.getByRole("button", { name: "Ir a Corridas" }))
+    await expect(presupuesto).toHaveAttribute("aria-expanded", "true")
+    await expect(modulos).toHaveAttribute("aria-expanded", "true")
+    await expect(canvas.getByRole("link", { name: "Corridas" })).toHaveAttribute("aria-current", "page")
+    // Con teclado, y se puede cerrar incluso el de la ruta actual.
+    presupuesto.focus()
+    await userEvent.keyboard("{Enter}")
+    await expect(presupuesto).toHaveAttribute("aria-expanded", "false")
+    await userEvent.keyboard(" ")
+    await expect(presupuesto).toHaveAttribute("aria-expanded", "true")
+  },
+}
+
+export const GruposPlegablesCargando: StoryObj<typeof NavSidebar> = {
+  render: (args) => <NavSidebar {...args} />,
+  args: { activeHref: "/presupuesto/corridas", collapsible: true, loading: true },
 }

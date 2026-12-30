@@ -18,10 +18,8 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from "@/components/layout/sidebar"
-import { AppSidebarContext, SubItemPopoverContext } from "./app-sidebar-context"
+import { AppSidebarContext, CHEVRON_CLASS, SubItemPopoverContext } from "./app-sidebar-context"
 import { isAnyHrefActive, isHrefActive, type ActiveMatch } from "./is-href-active"
-
-const CHEVRON_CLASS = "ml-auto transition-transform in-data-panel-open:rotate-90"
 
 function useNavigateHandler() {
   const { onNavigate } = React.useContext(AppSidebarContext)
